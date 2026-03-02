@@ -1,0 +1,34 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-geist-sans: 'Geist Sans', system-ui;
+  --font-geist-mono: 'Geist Mono', monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-feature-settings: 'rlig' 1, 'calt' 1;
+}
+
+
+@layer components {
+  .project-card {
+    @apply relative overflow-hidden rounded-2xl shadow-xl hover:scale-[1.02] hover:shadow-2xl transition-all duration-500 ease-out;
+  }
+  .nav-link {
+    @apply relative px-6 py-3 text-lg uppercase tracking-widest font-light hover:scale-105 transition-all;
+  }
+  .nav-link.active::before {
+    content: '■';
+    @apply absolute -left-3 text-black font-black;
+  }
+}
