@@ -56,8 +56,7 @@ export default function PeoplePage() {
                   }}
                   className="flex items-center gap-3 text-left hover:opacity-60 transition-opacity"
                 >
-                  <div className="w-3 h-3 bg-black" />
-                  <span className={`text-lg ${selectedCategory === category ? "font-semibold" : ""}`}>
+                  <span className={`text-xs uppercase tracking-wider ${selectedCategory === category ? "font-semibold" : "text-gray-400"}`}>
                     {category}
                   </span>
                 </button>

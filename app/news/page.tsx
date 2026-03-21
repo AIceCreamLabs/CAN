@@ -50,23 +50,16 @@ export default function NewsPage() {
         {/* Left sidebar - categories */}
         <div className="w-48 fixed left-8 top-32">
           <nav className="space-y-4">
-            <div className="flex items-center gap-2 font-semibold mb-8">
-              <div className="w-3 h-3 bg-black" />
-              <span>NEWS</span>
+            <div className="font-semibold mb-8 uppercase tracking-wider text-sm">
+              News
             </div>
             {categories.map((category) => (
               <button
                 key={category}
                 onClick={() => setSelectedCategory(category)}
-                className="block text-left hover:opacity-50 transition-opacity flex items-center gap-2"
+                className="block text-left hover:opacity-50 transition-opacity"
               >
-                {selectedCategory === category && (
-                  <div className="w-3 h-3 bg-black" />
-                )}
-                {selectedCategory !== category && (
-                  <div className="w-3 h-3" />
-                )}
-                <span className={selectedCategory === category ? "font-semibold" : ""}>
+                <span className={`text-xs uppercase tracking-wider ${selectedCategory === category ? "font-semibold" : "text-gray-400"}`}>
                   {category}
                 </span>
               </button>

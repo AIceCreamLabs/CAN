@@ -9,50 +9,26 @@ interface ProjectCardProps {
   index: number;
 }
 
-export function ProjectCard({ project, index }: ProjectCardProps) {
+export function ProjectCard({ project }: ProjectCardProps) {
   const [isHovered, setIsHovered] = useState(false);
-  const [isScrolling, setIsScrolling] = useState(false);
-  const [scale, setScale] = useState(1);
   const [isExpanded, setIsExpanded] = useState(false);
   const [isScrolledDown, setIsScrolledDown] = useState(false);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
-  const [cursorStyle, setCursorStyle] = useState<"default" | "arrow">("default");
+  const customCursor = "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><rect width=\"20\" height=\"20\" x=\"2\" y=\"2\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><path d=\"M12 8 L16 12 L12 16\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/></svg>') 12 12, pointer";
 
   useEffect(() => {
-    let ticking = false;
     let hasShrunk = false;
-    let scrollTimeout: NodeJS.Timeout | null = null;
 
     const handleScroll = (e?: Event) => {
       const wheelEvent = e as WheelEvent | undefined;
       const deltaY = wheelEvent?.deltaY || 0;
-      
-      if (!ticking) {
-        window.requestAnimationFrame(() => {
-          if (isExpanded && !hasShrunk && !isScrolledDown) {
-            if (deltaY > 0) {
-              setIsScrolledDown(true);
-              hasShrunk = true;
-              document.body.style.overflow = "";
-            }
-          }
-          if (!isExpanded && !isScrolledDown) {
-            setIsScrolling(true);
-            setScale(0.9);
-          }
-          ticking = false;
-        });
-        ticking = true;
-      }
-      
-      if (scrollTimeout) {
-        clearTimeout(scrollTimeout);
-      }
-      
-      if (!isExpanded && !isScrolledDown) {
-        scrollTimeout = setTimeout(() => {
-          setIsScrolling(false);
-        }, 50);
+
+      if (isExpanded && !hasShrunk && !isScrolledDown) {
+        if (deltaY > 0) {
+          setIsScrolledDown(true);
+          hasShrunk = true;
+          document.body.style.overflow = "";
+        }
       }
     };
 
@@ -61,19 +37,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
     return () => {
       window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("wheel", handleScroll);
-      if (scrollTimeout) {
-        clearTimeout(scrollTimeout);
-      }
     };
   }, [isExpanded, isScrolledDown]);
-
-  useEffect(() => {
-    if (!isScrolling && scale !== 1 && !isExpanded) {
-      setScale(1);
-    }
-  }, [isScrolling, scale, isExpanded]);
-
-  const transitionDuration = scale === 1 ? 1500 : 500;
 
   const isVertical = project.vertical;
 
@@ -147,18 +112,9 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        <div 
-          className="flex items-start gap-6"
-          style={{ 
-            transform: `scale(${scale})`,
-            transition: `transform ${transitionDuration}ms ease-out`
-          }}
-        >
+        <div className="flex items-start gap-6">
           {!isExpanded && (
           <div className="w-52 flex-shrink-0 pt-2 text-right">
-            <div className="w-8 h-8 bg-black mb-2 ml-auto flex items-center justify-center">
-              <div className="w-4 h-4 border border-white" />
-            </div>
             <h3 className="text-lg font-bold mb-1">{project.name}</h3>
             <p className="text-xs text-gray-500 uppercase tracking-wider">{project.location}</p>
           </div>
@@ -176,20 +132,14 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
               <div
                 ref={scrollContainerRef}
                 className="h-full overflow-x-scroll overflow-y-hidden whitespace-nowrap scroll-smooth"
-                onMouseEnter={() => setCursorStyle("arrow")}
-                onMouseLeave={() => setCursorStyle("default")}
                 style={{
-                  cursor: cursorStyle === "arrow" ? "url('data:image/svg+xml;utf8,<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"24\" height=\"24\" viewBox=\"0 0 24 24\"><rect width=\"20\" height=\"20\" x=\"2\" y=\"2\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/><path d=\"M12 8 L16 12 L12 16\" fill=\"none\" stroke=\"black\" stroke-width=\"2\"/></svg>') 12 12, pointer" : "default",
+                  cursor: customCursor,
                   scrollBehavior: 'smooth'
                 }}
               >
                 <div className="inline-flex h-full items-start">
                   <div className="inline-flex gap-20 px-16 h-full items-start">
                     <div className="inline-flex flex-col justify-between items-end" style={{ height: isScrolledDown ? "50vh" : "65vh", width: isScrolledDown ? "22vw" : "20vw" }}>
-                      <div className="bg-black flex items-center justify-center" style={{ width: isScrolledDown ? "36px" : "32px", height: isScrolledDown ? "36px" : "32px" }}>
-                        <div className="border border-white" style={{ width: isScrolledDown ? "18px" : "16px", height: isScrolledDown ? "18px" : "16px" }} />
-                      </div>
-
                       <div className="flex-1 text-right">
                         <h1 className="font-bold mb-0.5" style={{ fontSize: isScrolledDown ? "20px" : "20px" }}>{project.name}</h1>
                         <p className="text-gray-500 uppercase tracking-wider mb-2" style={{ fontSize: isScrolledDown ? "12px" : "10px" }}>
@@ -212,14 +162,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                         </div>
                       </div>
 
-                      <div>
-                        <p className="text-gray-400 uppercase tracking-wider mb-1" style={{ fontSize: isScrolledDown ? "10px" : "9px" }}>Share</p>
-                        <div className="flex gap-1">
-                          <div className="bg-black" style={{ width: isScrolledDown ? "16px" : "16px", height: isScrolledDown ? "16px" : "16px" }} />
-                          <div className="bg-black" style={{ width: isScrolledDown ? "16px" : "16px", height: isScrolledDown ? "16px" : "16px" }} />
-                          <div className="bg-black" style={{ width: isScrolledDown ? "16px" : "16px", height: isScrolledDown ? "16px" : "16px" }} />
-                        </div>
-                      </div>
                     </div>
 
                     <div className="relative" style={{ width: isScrolledDown ? "50vw" : "45vw", height: isScrolledDown ? "50vh" : "65vh" }}>
@@ -311,23 +253,6 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                     </div>
                   )}
 
-                  <div className="inline-flex items-start h-full mx-4">
-                    <div className="bg-gray-100 relative" style={{ width: isScrolledDown ? "35vw" : "30vw", height: isScrolledDown ? "50vh" : "65vh" }}>
-                      <div className="absolute inset-0 flex items-center justify-center text-gray-400 text-xs">
-                        Map
-                      </div>
-                      
-                      <div className="absolute right-0 top-0 bottom-0 w-[40%] bg-white p-2 overflow-y-auto" style={{ fontSize: isScrolledDown ? "9px" : "10px" }}>
-                        <h3 className="uppercase tracking-wider mb-2">Team</h3>
-                        {project.team.map((member, idx) => (
-                          <div key={idx} className="mb-1">
-                            <p className="font-semibold">{member}</p>
-                            <p className="text-gray-500 text-[9px]">Role</p>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
                 </div>
               </div>
             ) : (
@@ -336,7 +261,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 alt={project.name}
                 fill
                 className={`object-cover transition-transform duration-700 ${
-                  isHovered && scale === 1 ? "scale-105" : "scale-100"
+                  isHovered ? "scale-105" : "scale-100"
                 }`}
               />
             )}
