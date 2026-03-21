@@ -38,14 +38,14 @@ export default function PeoplePage() {
   const people = peopleData[selectedCategory];
 
   return (
-    <div className="min-h-screen pt-32 pb-24">
-      <div className="max-w-[1400px] mx-auto px-8">
-        <h1 className="text-6xl font-bold mb-16">PEOPLE</h1>
+    <div className="min-h-screen pt-24 md:pt-32 pb-24">
+      <div className="max-w-[1400px] mx-auto px-4 md:px-8">
+        <h1 className="text-4xl md:text-6xl font-bold mb-10 md:mb-16">PEOPLE</h1>
 
-        <div className="flex">
-          {/* Left sidebar - categories */}
-          <div className="w-64 flex-shrink-0">
-            <nav className="space-y-6">
+        <div className="flex flex-col md:flex-row">
+          {/* Category nav — horizontal on mobile, sidebar on desktop */}
+          <div className="flex gap-4 md:block md:w-64 md:flex-shrink-0 mb-8 md:mb-0 overflow-x-auto">
+            <nav className="flex gap-4 md:block md:space-y-6">
               {(["PARTNERS", "ASSOCIATES", "LOCATIONS"] as Category[]).map((category) => (
                 <button
                   key={category}
@@ -104,8 +104,8 @@ export default function PeoplePage() {
             ))}
           </div>
 
-          {/* Right side - portrait appears when scrolling/hovering */}
-          <div className="w-[400px] flex-shrink-0 ml-16">
+          {/* Right side - portrait, hidden on mobile */}
+          <div className="hidden lg:block w-[400px] flex-shrink-0 ml-16">
             {(hoveredPerson !== null || scrolledPerson !== null) && people[hoveredPerson ?? scrolledPerson ?? 0]?.image && (
               <div className="relative" style={{ height: "500px" }}>
                 <Image 

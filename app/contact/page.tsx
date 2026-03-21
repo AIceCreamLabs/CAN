@@ -47,8 +47,8 @@ export default function ContactPage() {
   };
 
   return (
-    <div className="min-h-screen pt-32 pb-24">
-      <div className="max-w-[1400px] mx-auto px-8">
+    <div className="min-h-screen pt-24 md:pt-32 pb-24">
+      <div className="max-w-[1400px] mx-auto px-4 md:px-8">
 
         {/* Header */}
         <div className="mb-20 border-b border-gray-200 pb-10">

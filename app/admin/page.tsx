@@ -105,10 +105,51 @@ function ProjectForm() {
     setPreviewMode(true);
   };
 
-  const handlePost = () => {
-    console.log("Posting project:", formData);
-    alert("Project posted! (Demo - not persisted)");
-    setPreviewMode(false);
+  const handlePost = async () => {
+    const images = formData.media.filter((m) => m.type === "image");
+    const gifs   = formData.media.filter((m) => m.type === "gif");
+    const videos = formData.media.filter((m) => m.type === "video");
+
+    const project = {
+      id: formData.id || `project-${Date.now()}`,
+      title: formData.name,
+      name: formData.name,
+      location: formData.location,
+      category: formData.category,
+      status: formData.status,
+      year: formData.year || undefined,
+      typology: formData.typology || undefined,
+      description: formData.description || undefined,
+      team: formData.team,
+      collaborators: formData.collaborators,
+      vertical: formData.vertical || undefined,
+      quote: formData.quote || undefined,
+      thumbnail: images[0]?.url || "",
+      heroImages: images.slice(0, 2).map((m) => m.url).filter(Boolean),
+      extraImages: [
+        ...images.slice(2).map((m) => m.url).filter(Boolean),
+        ...images.filter((m) => m.pairedImage?.url).map((m) => m.pairedImage!.url),
+      ],
+      extraDescriptions: images
+        .filter((m) => m.description || m.pairedImage?.description)
+        .map((m) => m.description || m.pairedImage?.description || ""),
+      gif: gifs[0]?.url || undefined,
+      video: videos[0]?.url || undefined,
+    };
+
+    try {
+      const res = await fetch("/api/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(project),
+      });
+      if (!res.ok) throw new Error("Failed");
+      alert(`Project "${project.name}" saved successfully!`);
+      setPreviewMode(false);
+      setFormData({ id: "", name: "", location: "", category: "architecture", status: "Completed", year: "", typology: "", description: "", team: [], collaborators: [], vertical: false, quote: "", media: [] });
+    } catch {
+      alert("Error saving project. Please try again.");
+    }
   };
 
   const addTeamMember = (value: string) => {
@@ -567,10 +608,30 @@ function NewsForm() {
     setPreviewMode(true);
   };
 
-  const handlePost = () => {
-    console.log("Posting news:", formData);
-    alert("News article posted! (Demo - not persisted)");
-    setPreviewMode(false);
+  const handlePost = async () => {
+    const article = {
+      id: `news-${Date.now()}`,
+      title: formData.title,
+      date: formData.date || new Date().toLocaleDateString("en-GB").split("/").reverse().join("."),
+      description: formData.description,
+      category: formData.category,
+      image: formData.images[0]?.url || "",
+      images: formData.images,
+    };
+
+    try {
+      const res = await fetch("/api/news", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(article),
+      });
+      if (!res.ok) throw new Error("Failed");
+      alert(`Article "${article.title}" saved successfully!`);
+      setPreviewMode(false);
+      setFormData({ title: "", date: "", description: "", category: "EVENTS", images: [] });
+    } catch {
+      alert("Error saving article. Please try again.");
+    }
   };
 
   const addImage = () => {

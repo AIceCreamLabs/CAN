@@ -107,24 +107,28 @@ export function ProjectCard({ project }: ProjectCardProps) {
   return (
     <>
       <div
-        className="block flex justify-center cursor-pointer"
+        className="flex justify-center cursor-pointer w-full"
         onClick={toggleExpanded}
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
-        <div className="flex items-start gap-6">
+        {/* Mobile: stack title above image. Desktop: title left, image right */}
+        <div className="flex flex-col md:flex-row items-start gap-3 md:gap-6 w-full md:w-auto">
           {!isExpanded && (
-          <div className="w-52 flex-shrink-0 pt-2 text-right">
-            <h3 className="text-lg font-bold mb-1">{project.name}</h3>
-            <p className="text-xs text-gray-500 uppercase tracking-wider">{project.location}</p>
-          </div>
+            <div className="w-full md:w-52 md:flex-shrink-0 md:pt-2 md:text-right px-4 md:px-0">
+              <h3 className="text-base md:text-lg font-bold mb-0.5">{project.name}</h3>
+              <p className="text-xs text-gray-500 uppercase tracking-wider">{project.location}</p>
+            </div>
           )}
 
-          <div 
-            className="relative" 
-            style={{ 
-              width: isExpanded && !isScrolledDown ? "80vw" : (isScrolledDown ? "75vw" : "520px"), 
-              height: isExpanded || isScrolledDown ? (isScrolledDown ? (isVertical ? "55vh" : "60vh") : "80vh") : (isVertical ? "38vh" : "28vh"),
+          <div
+            className="relative w-full md:w-auto"
+            style={{
+              width: isExpanded && !isScrolledDown ? "80vw" : (isScrolledDown ? "75vw" : undefined),
+              minWidth: !isExpanded && !isScrolledDown ? undefined : undefined,
+              height: isExpanded || isScrolledDown
+                ? (isScrolledDown ? (isVertical ? "55vh" : "60vh") : "80vh")
+                : (isVertical ? "38vh" : "28vh"),
               transition: "all 0.5s ease-out"
             }}
           >

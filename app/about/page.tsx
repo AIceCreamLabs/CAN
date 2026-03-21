@@ -38,12 +38,12 @@ export default function AboutPage() {
   ];
 
   return (
-    <div className="min-h-screen pt-32 pb-24">
-      <div className="max-w-[1400px] mx-auto px-8">
-        <h1 className="text-6xl font-bold mb-16">ABOUT</h1>
+    <div className="min-h-screen pt-24 md:pt-32 pb-24">
+      <div className="max-w-[1400px] mx-auto px-4 md:px-8">
+        <h1 className="text-4xl md:text-6xl font-bold mb-10 md:mb-16">ABOUT</h1>
 
         {/* Two column text layout */}
-        <div className="grid grid-cols-2 gap-16 mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 mb-16 md:mb-24">
           <div>
             <p className="text-lg leading-relaxed mb-6">
               We are an architectural practice based in Copenhagen, founded on the belief that architecture has the power to shape how we live, work, and interact with our environment.
@@ -65,7 +65,7 @@ export default function AboutPage() {
         {/* Three horizontally arranged images with captions */}
         <div className="mb-24">
           <h2 className="text-2xl font-bold mb-8">OUR STUDIO</h2>
-          <div className="grid grid-cols-3 gap-8">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {images.map((img, index) => (
               <div key={index} className="group">
                 <div 
@@ -107,7 +107,7 @@ export default function AboutPage() {
         </div>
 
         {/* More two-column text */}
-        <div className="grid grid-cols-2 gap-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16">
           <div>
             <h2 className="text-2xl font-bold mb-6">PHILOSOPHY</h2>
             <p className="text-lg leading-relaxed">

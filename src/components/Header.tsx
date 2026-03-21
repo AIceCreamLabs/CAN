@@ -109,7 +109,7 @@ export function Header() {
           </nav>
 
           {/* Search and Sign In */}
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 lg:gap-6">
             <button
               onClick={() => setSearchOpen(!searchOpen)}
               className="text-sm hover:opacity-50 transition-opacity"
@@ -119,31 +119,47 @@ export function Header() {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </button>
-            <span className="text-sm text-gray-500 uppercase tracking-wider">France</span>
-            <Link href="/signin" className="text-sm hover:opacity-50 transition-opacity">
+            <span className="hidden lg:block text-sm text-gray-500 uppercase tracking-wider">France</span>
+            <Link href="/signin" className="hidden lg:block text-sm hover:opacity-50 transition-opacity">
               Sign in
             </Link>
           </div>
         </div>
 
-        {/* Dropdown menu */}
+        {/* Dropdown menu — sidebar on desktop, full-screen on mobile */}
         <div
           onMouseEnter={handleMenuEnter}
           onMouseLeave={handleMenuLeave}
-          className={`absolute top-full left-0 w-64 bg-white border-r border-gray-200 shadow-lg transition-all duration-500 ${
-            isMenuOpen ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4 pointer-events-none"
-          }`}
+          className={`absolute top-full left-0 bg-white border-gray-200 shadow-lg transition-all duration-500
+            w-full lg:w-64 lg:border-r
+            ${isMenuOpen ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-4 pointer-events-none"}`}
         >
           <nav className="py-8 px-6">
             {menuItems.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}
+                onClick={() => setIsMenuOpen(false)}
                 className="block py-3 text-sm uppercase tracking-wider hover:opacity-50 transition-opacity"
               >
                 {item.label}
               </Link>
             ))}
+            {/* Show filters inside menu on mobile */}
+            <div className="mt-6 pt-6 border-t border-gray-100 lg:hidden">
+              {filters.map((filter) => (
+                <Link
+                  key={filter.href}
+                  href={filter.href}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`block py-3 text-sm uppercase tracking-wider hover:opacity-50 transition-opacity ${
+                    pathname === filter.href ? "font-semibold" : "text-gray-400"
+                  }`}
+                >
+                  {filter.label}
+                </Link>
+              ))}
+            </div>
           </nav>
         </div>
 
