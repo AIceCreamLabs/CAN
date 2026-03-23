@@ -122,10 +122,10 @@ export function ProjectCard({ project }: ProjectCardProps) {
           )}
 
           <div
-            className="relative w-full md:w-auto"
+            className={`relative ${!isExpanded && !isScrolledDown ? "w-full md:w-[520px]" : ""}`}
             style={{
-              width: isExpanded && !isScrolledDown ? "80vw" : (isScrolledDown ? "75vw" : undefined),
-              minWidth: !isExpanded && !isScrolledDown ? undefined : undefined,
+              ...(isExpanded && !isScrolledDown ? { width: "80vw" } : {}),
+              ...(isScrolledDown ? { width: "75vw" } : {}),
               height: isExpanded || isScrolledDown
                 ? (isScrolledDown ? (isVertical ? "55vh" : "60vh") : "80vh")
                 : (isVertical ? "38vh" : "28vh"),
